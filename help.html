@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Help & Documentation — SprintAudit</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #0e1117; --surface: #161b22; --border: #30363d;
+    --blue: #58a6ff; --green: #3fb950; --amber: #d4a017;
+    --text: #e6edf3; --muted: #8b949e;
+    --font: 'Segoe UI', system-ui, sans-serif;
+  }
+  body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.7; }
+  header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 20px 0; }
+  .header-inner { max-width: 900px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; gap: 12px; }
+  .logo { width: 36px; height: 36px; background: #3073d2; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+  .logo svg { width: 20px; height: 20px; fill: white; }
+  .brand { font-size: 18px; font-weight: 700; }
+  .brand span { color: var(--muted); font-weight: 400; font-size: 14px; margin-left: 8px; }
+  .layout { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; display: grid; grid-template-columns: 220px 1fr; gap: 48px; }
+  nav { position: sticky; top: 24px; height: fit-content; }
+  nav h3 { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 12px; }
+  nav a { display: block; padding: 6px 12px; border-radius: 6px; color: var(--muted); text-decoration: none; font-size: 14px; margin-bottom: 2px; }
+  nav a:hover { background: var(--surface); color: var(--text); }
+  nav a.active { background: var(--surface); color: var(--blue); border-left: 2px solid var(--blue); }
+  h1 { font-size: 32px; font-weight: 700; margin-bottom: 8px; }
+  .meta { color: var(--muted); font-size: 14px; margin-bottom: 40px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+  h2 { font-size: 20px; font-weight: 700; margin: 44px 0 12px; padding-top: 44px; border-top: 1px solid var(--border); }
+  h2:first-of-type { border-top: none; padding-top: 0; margin-top: 0; }
+  h3 { font-size: 15px; font-weight: 600; color: var(--blue); margin: 24px 0 8px; }
+  p { margin-bottom: 14px; color: #c9d1d9; }
+  ul, ol { margin: 10px 0 16px 20px; }
+  li { margin-bottom: 8px; color: #c9d1d9; }
+  code { background: var(--surface); border: 1px solid var(--border); padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 13px; color: var(--blue); }
+  .tip { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--blue); padding: 14px 18px; border-radius: 6px; margin: 18px 0; }
+  .tip p { margin: 0; font-size: 14px; }
+  .tip strong { color: var(--blue); }
+  .warn { border-left-color: var(--amber); }
+  .warn strong { color: var(--amber); }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 14px; }
+  th { background: var(--surface); padding: 10px 14px; text-align: left; border: 1px solid var(--border); color: var(--muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+  td { padding: 10px 14px; border: 1px solid var(--border); color: #c9d1d9; vertical-align: top; }
+  tr:nth-child(even) td { background: #0d1117; }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  footer { border-top: 1px solid var(--border); margin-top: 60px; padding-top: 20px; color: var(--muted); font-size: 13px; }
+  @media (max-width: 680px) { .layout { grid-template-columns: 1fr; } nav { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="logo"><svg viewBox="0 0 24 24"><path d="M13 2L4.09 12.97 12 12l-1 9 8.91-10.97L12 11z"/></svg></div>
+    <div class="brand">SprintAudit <span>Help & Documentation</span></div>
+  </div>
+</header>
+<div class="layout">
+  <nav>
+    <h3>Contents</h3>
+    <a href="#overview" class="active">Overview</a>
+    <a href="#install">Installation</a>
+    <a href="#setup">First-time Setup</a>
+    <a href="#running">Running an Analysis</a>
+    <a href="#settings">Workflow Settings</a>
+    <a href="#report">Reading the Report</a>
+    <a href="#troubleshoot">Troubleshooting</a>
+    <a href="#support">Support</a>
+  </nav>
+  <main>
+    <h1>SprintAudit Documentation</h1>
+    <div class="meta">Jira Sprint Change Audit &nbsp;·&nbsp; Version 1.0</div>
+
+    <h2 id="overview">Overview</h2>
+    <p>SprintAudit is a Jira project page app that analyses your sprint and generates a detailed Excel report showing every field-level change, QC delivery timing, and scope drift — in one click.</p>
+    <p>It answers the questions your team asks at sprint retrospectives:</p>
+    <ul>
+      <li>Which requirements changed during the sprint, and what exactly changed?</li>
+      <li>Were stories delivered to QC on time?</li>
+      <li>Which issues were added after the sprint started?</li>
+      <li>Did any due dates change mid-sprint?</li>
+    </ul>
+
+    <h2 id="install">Installation</h2>
+    <ol>
+      <li>Go to <strong>Atlassian Marketplace</strong> and search for <strong>SprintAudit</strong></li>
+      <li>Click <strong>Get it now</strong> — a 30-day free trial starts automatically</li>
+      <li>Select the Jira site to install on</li>
+      <li>Review and accept the permissions</li>
+      <li>Click <strong>Install</strong></li>
+    </ol>
+    <p>After installation, SprintAudit appears as a new tab in every Jira project.</p>
+
+    <h2 id="setup">First-time Setup</h2>
+    <p>No configuration is required to get started. Open any Jira project and click the <strong>SprintAudit</strong> tab in the project navigation.</p>
+    <div class="tip"><p><strong>Tip:</strong> SprintAudit uses your existing Jira login — no API tokens or credentials needed.</p></div>
+
+    <h2 id="running">Running an Analysis</h2>
+    <h3>Step 1 — Select a Sprint</h3>
+    <p>Type a sprint ID directly in the Sprint field, or click <strong>Fetch Sprints</strong> to browse active, future, and recent sprints by name.</p>
+
+    <h3>Step 2 — Configure Settings</h3>
+    <p>Set the <strong>Issue Type to Track</strong> (e.g. Story, Requirement, Task) and the <strong>Tracked Fields</strong> you want to monitor for changes.</p>
+
+    <h3>Step 3 — Run Analysis</h3>
+    <p>Click <strong>Run Analysis</strong>. The progress log shows each step as it runs. Analysis time depends on sprint size — typically 5–30 seconds for most sprints.</p>
+
+    <h3>Step 4 — Download Report</h3>
+    <p>When analysis completes, click <strong>Generate & Download Excel</strong>. The report saves to your Downloads folder.</p>
+
+    <h2 id="settings">Workflow Settings</h2>
+    <table>
+      <tr><th>Setting</th><th>Default</th><th>Description</th></tr>
+      <tr><td><strong>Issue Type to Track</strong></td><td>Story</td><td>Only issues of this type are analysed. Set to Requirement, User Story, or whatever your org uses.</td></tr>
+      <tr><td><strong>Tracked Fields</strong></td><td>Acceptance Criteria, Description, Story Points</td><td>Comma-separated field names. Only changes to these fields appear in the report.</td></tr>
+      <tr><td><strong>QC Delivery Status</strong></td><td>Ready for Testing</td><td>The workflow status that means an issue is delivered to QC. Change to match your team's status name.</td></tr>
+      <tr><td><strong>Team/Pod Field Name</strong></td><td>(blank)</td><td>Optional. Enter the exact name of your team or squad custom field.</td></tr>
+      <tr><td><strong>Story Points Field Name</strong></td><td>Story Points</td><td>Enter the exact name as it appears in Jira. Common alternatives: Story point estimate, Estimate, SP.</td></tr>
+      <tr><td><strong>Exclude from Change Count</strong></td><td>Impact Areas, Regression Areas</td><td>Fields that when changed alone don't count as a real requirement change.</td></tr>
+    </table>
+
+    <div class="tip warn"><p><strong>Field name mismatch:</strong> If a field shows blank in the report, SprintAudit will suggest the closest matching field name from your Jira instance. Update the field name in settings and re-run.</p></div>
+
+    <h2 id="report">Reading the Report</h2>
+    <h3>Status Strip</h3>
+    <p>A colour-coded count of issues in each workflow status at the time the report was generated. Click any count to jump to the issue list in the Status Details sheet.</p>
+
+    <h3>Summary Metrics</h3>
+    <table>
+      <tr><th>Metric</th><th>Meaning</th></tr>
+      <tr><td>Total Issues</td><td>Total tracked issues in the sprint</td></tr>
+      <tr><td>Changed Issues</td><td>Issues where at least one tracked field changed after sprint start</td></tr>
+      <tr><td>New Issues</td><td>Issues created after sprint start date</td></tr>
+      <tr><td>Change %</td><td>Changed / Total × 100</td></tr>
+      <tr><td>Changed (Filtered)</td><td>Changed count excluding issues where only excluded fields changed</td></tr>
+      <tr><td>Due Date Changed</td><td>Issues where due date was modified during the sprint</td></tr>
+      <tr><td>New (Cloned)</td><td>Issues created by cloning — tracked separately as scope expansion</td></tr>
+    </table>
+
+    <h3>QC Delivery — Due Date Analysis</h3>
+    <table>
+      <tr><th>Bucket</th><th>Meaning</th></tr>
+      <tr><td>On or Before Due Date</td><td>Issue reached QC status before or on its due date</td></tr>
+      <tr><td>Post Due Date</td><td>Issue reached QC after its due date — late delivery</td></tr>
+      <tr><td>No Due Date Set</td><td>Issue had no due date — timing cannot be assessed</td></tr>
+      <tr><td>Not Delivered to QC</td><td>Issue never reached the QC status during the sprint</td></tr>
+    </table>
+
+    <h3>QC Delivery — Sprint Timeline Analysis</h3>
+    <table>
+      <tr><th>Bucket</th><th>Meaning</th></tr>
+      <tr><td>First 8 Working Days</td><td>Delivered in the first 80% of the sprint — healthy</td></tr>
+      <tr><td>Last 2 Days</td><td>Delivered in the final 2 days — testing pressure</td></tr>
+      <tr><td>Spillover</td><td>Moved to QC after sprint end date</td></tr>
+      <tr><td>Not Delivered to QC</td><td>Never reached QC status</td></tr>
+    </table>
+
+    <h3>Data Table Columns</h3>
+    <table>
+      <tr><th>Column</th><th>Description</th></tr>
+      <tr><td>Issue Key</td><td>Clickable link to the issue in Jira</td></tr>
+      <tr><td>Change Category</td><td>CHANGED / NEW / NEW(Cloned) / NO CHANGE</td></tr>
+      <tr><td>Field</td><td>Which field changed</td></tr>
+      <tr><td>Old Value</td><td>Value before the change — deleted text in red strikethrough</td></tr>
+      <tr><td>New Value</td><td>Value after the change — added text in dark red</td></tr>
+      <tr><td>Ready for Testing Date</td><td>When delivered to QC — shows (x2) if returned multiple times</td></tr>
+      <tr><td>Due Date</td><td>Highlighted orange if due date changed during sprint</td></tr>
+      <tr><td>Split From</td><td>Parent issue key if this is a cloned issue</td></tr>
+    </table>
+
+    <h2 id="troubleshoot">Troubleshooting</h2>
+    <table>
+      <tr><th>Problem</th><th>Solution</th></tr>
+      <tr><td>No sprints found</td><td>Check that your Jira project has a configured board with active or recent sprints</td></tr>
+      <tr><td>Field column shows blank</td><td>The field name doesn't match Jira. Check the warning message for suggested alternatives</td></tr>
+      <tr><td>Analysis times out</td><td>Large sprints (200+ issues) may timeout. Try running during off-peak hours</td></tr>
+      <tr><td>QC sections show all zeros</td><td>Check that the QC Delivery Status name matches your workflow exactly (case-sensitive)</td></tr>
+      <tr><td>Wrong issue type tracked</td><td>Update Issue Type to Track in Workflow Settings to match your Jira issue type name exactly</td></tr>
+    </table>
+
+    <h2 id="support">Support</h2>
+    <p>Email: <a href="mailto:adarshadi90@gmail.com">adarshadi90@gmail.com</a></p>
+    <p>Response time: within 24 hours on business days (IST).</p>
+    <p>When contacting support, please include your Jira site URL and the error message from the progress log.</p>
+
+    <footer>
+      &copy; 2026 SprintAudit &nbsp;·&nbsp;
+      <a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp;
+      <a href="mailto:adarshadi90@gmail.com">Contact</a>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

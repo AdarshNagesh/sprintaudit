@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy — SprintAudit</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #0e1117;
+    --surface: #161b22;
+    --border: #30363d;
+    --blue: #58a6ff;
+    --green: #3fb950;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --font: 'Segoe UI', system-ui, sans-serif;
+  }
+  body { background: var(--bg); color: var(--text); font-family: var(--font); line-height: 1.7; }
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 0;
+  }
+  .header-inner {
+    max-width: 760px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .logo {
+    width: 36px; height: 36px; background: #3073d2;
+    border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  }
+  .logo svg { width: 20px; height: 20px; fill: white; }
+  .brand { font-size: 18px; font-weight: 700; color: var(--text); }
+  .brand span { color: var(--muted); font-weight: 400; font-size: 14px; margin-left: 8px; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 24px 80px; }
+  h1 { font-size: 32px; font-weight: 700; margin-bottom: 8px; }
+  .meta { color: var(--muted); font-size: 14px; margin-bottom: 40px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+  h2 { font-size: 18px; font-weight: 600; color: var(--blue); margin: 36px 0 12px; }
+  p { margin-bottom: 16px; color: #c9d1d9; }
+  ul { margin: 12px 0 16px 20px; }
+  li { margin-bottom: 8px; color: #c9d1d9; }
+  .highlight {
+    background: var(--surface); border: 1px solid var(--border);
+    border-left: 3px solid var(--green);
+    padding: 16px 20px; border-radius: 6px; margin: 24px 0;
+  }
+  .highlight p { margin: 0; color: var(--text); }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  footer {
+    border-top: 1px solid var(--border); margin-top: 60px;
+    padding-top: 24px; color: var(--muted); font-size: 13px;
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <svg viewBox="0 0 24 24"><path d="M13 2L4.09 12.97 12 12l-1 9 8.91-10.97L12 11z"/></svg>
+    </div>
+    <div class="brand">SprintAudit <span>by adarshadi90@gmail.com</span></div>
+  </div>
+</header>
+<main>
+  <h1>Privacy Policy</h1>
+  <div class="meta">Last updated: June 27, 2026 &nbsp;·&nbsp; Effective immediately</div>
+
+  <div class="highlight">
+    <p><strong>Short version:</strong> SprintAudit reads your Jira sprint data to generate reports. It does not store, transmit, or share any of your data with third parties. All processing happens within Atlassian's infrastructure.</p>
+  </div>
+
+  <h2>What SprintAudit accesses</h2>
+  <p>SprintAudit is a Jira project page app that analyses sprint data and generates Excel reports. To do this, it reads the following data from your Jira instance:</p>
+  <ul>
+    <li>Sprint information (name, start date, end date, board)</li>
+    <li>Issue details (summary, description, status, issue type, assignee, due date)</li>
+    <li>Issue changelog (field change history — what changed, when, and by whom)</li>
+    <li>Workflow statuses configured in your project</li>
+    <li>Project field definitions (to identify custom fields like Story Points)</li>
+  </ul>
+
+  <h2>What SprintAudit does NOT do</h2>
+  <ul>
+    <li>Does not store any Jira data on external servers</li>
+    <li>Does not transmit any data outside of Atlassian's infrastructure</li>
+    <li>Does not create, modify, or delete any Jira issues or data</li>
+    <li>Does not collect personal information beyond what Jira provides</li>
+    <li>Does not use cookies or tracking technologies</li>
+    <li>Does not share data with any third parties</li>
+  </ul>
+
+  <h2>How data is processed</h2>
+  <p>SprintAudit runs entirely within Atlassian's Forge platform. All API calls are made directly from Forge's serverless functions to your Jira instance using Atlassian's own authentication system. No data passes through any external server owned or operated by the developer.</p>
+  <p>The Excel report is generated in memory within the Forge runtime and delivered directly to your browser. It is not stored anywhere after download.</p>
+
+  <h2>Atlassian Forge platform</h2>
+  <p>SprintAudit is built on Atlassian Forge, which provides the hosting, authentication, and runtime environment. Atlassian's own privacy policy governs how the Forge platform handles data. You can read it at <a href="https://www.atlassian.com/legal/privacy-policy" target="_blank">atlassian.com/legal/privacy-policy</a>.</p>
+
+  <h2>Permissions requested</h2>
+  <p>SprintAudit requests the following Jira permissions:</p>
+  <ul>
+    <li><strong>read:jira-work</strong> — to read sprint issues, changelogs, and project data</li>
+    <li><strong>read:board-scope:jira-software</strong> — to fetch sprint boards</li>
+    <li><strong>read:sprint:jira-software</strong> — to read sprint details</li>
+    <li><strong>read:project:jira</strong> — to read project workflow and statuses</li>
+  </ul>
+  <p>All permissions are read-only. SprintAudit does not request write access to your Jira data.</p>
+
+  <h2>Data retention</h2>
+  <p>SprintAudit does not retain any data. Each analysis run fetches data fresh from Jira, processes it in memory, and delivers the report. No data is cached, logged, or stored between sessions.</p>
+
+  <h2>Your rights</h2>
+  <p>Since SprintAudit does not store any personal data, there is no data to access, correct, or delete. If you uninstall SprintAudit from your Jira instance, all access to your data is immediately revoked.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If this policy changes materially, we will update the effective date above. Continued use of SprintAudit after changes constitutes acceptance of the updated policy.</p>
+
+  <h2>Contact</h2>
+  <p>For privacy questions or concerns, contact: <a href="mailto:adarshadi90@gmail.com">adarshadi90@gmail.com</a></p>
+
+  <footer>
+    &copy; 2026 SprintAudit &nbsp;·&nbsp;
+    <a href="mailto:adarshadi90@gmail.com">Support</a>
+  </footer>
+</main>
+</body>
+</html>
