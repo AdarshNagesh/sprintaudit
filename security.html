@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Security Policy — SprintAudit</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, 'Segoe UI', sans-serif; background: #F4F5F7; color: #172B4D; line-height: 1.7; }
+    header { background: #1F3864; color: white; padding: 28px 0; }
+    header .inner { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+    header h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.3px; }
+    header p { font-size: 13px; opacity: 0.7; margin-top: 4px; }
+    nav { background: #162d55; padding: 0; }
+    nav .inner { max-width: 760px; margin: 0 auto; padding: 0 24px; display: flex; gap: 0; }
+    nav a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 13px; font-weight: 600; padding: 12px 16px; display: inline-block; }
+    nav a:hover { color: white; background: rgba(255,255,255,0.08); }
+    main { max-width: 760px; margin: 40px auto; padding: 0 24px 60px; }
+    h2 { font-size: 17px; font-weight: 700; color: #1F3864; margin: 36px 0 10px; border-bottom: 2px solid #DFE1E6; padding-bottom: 6px; }
+    p { font-size: 14px; color: #172B4D; margin-bottom: 10px; }
+    ul { font-size: 14px; color: #172B4D; margin: 8px 0 10px 22px; }
+    ul li { margin-bottom: 6px; }
+    .badge { display: inline-block; background: #E2EFDA; color: #548235; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 4px; margin-bottom: 14px; }
+    .highlight { background: #EAF2FF; border-left: 4px solid #4472C4; border-radius: 0 6px 6px 0; padding: 12px 16px; margin: 16px 0; font-size: 14px; }
+    .alert { background: #FFF4E5; border-left: 4px solid #F6A623; border-radius: 0 6px 6px 0; padding: 12px 16px; margin: 16px 0; font-size: 14px; }
+    footer { text-align: center; font-size: 12px; color: #6B778C; margin-top: 48px; padding-top: 24px; border-top: 1px solid #DFE1E6; }
+    a { color: #4472C4; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 12px 0 20px; }
+    th { background: #1F3864; color: white; padding: 8px 12px; text-align: left; font-weight: 700; }
+    td { padding: 8px 12px; border-bottom: 1px solid #DFE1E6; }
+    tr:nth-child(even) { background: #F8F9FA; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="inner">
+      <h1>⚡ SprintAudit — Security Policy</h1>
+      <p>Effective date: June 2026 &nbsp;·&nbsp; Last updated: June 2026</p>
+    </div>
+  </header>
+
+  <nav>
+    <div class="inner">
+      <a href="index.html">Home</a>
+      <a href="help.html">Help</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="security.html">Security</a>
+    </div>
+  </nav>
+
+  <main>
+    <span class="badge">Atlassian Forge App</span>
+
+    <p>This security policy describes how SprintAudit handles security incidents, manages vulnerabilities, and maintains controls to protect users and their data. SprintAudit is built entirely on Atlassian Forge — a secure, serverless platform managed by Atlassian.</p>
+
+    <div class="highlight">
+      <strong>Key principle:</strong> SprintAudit has no external servers, no external databases, and no data storage outside Atlassian infrastructure. All security controls are either inherited from Atlassian Forge or applied at the code level within the app.
+    </div>
+
+    <h2>1. Security Incident Response</h2>
+    <p>In the event of a security incident affecting SprintAudit, we follow this response process:</p>
+    <ul>
+      <li><strong>Detection</strong> — Security issues may be reported by users, discovered via Atlassian's EcoScanner, or identified during development review.</li>
+      <li><strong>Triage</strong> — Reported issues are assessed within 2 business days to determine severity and impact.</li>
+      <li><strong>Containment</strong> — For critical issues, a hotfix is deployed to production within 24 hours. For severe issues, within 7 days.</li>
+      <li><strong>Notification</strong> — Affected users and Atlassian are notified per the <a href="https://developer.atlassian.com/platform/marketplace/app-vulnerability-notification-template/" target="_blank">Atlassian Vulnerability Notification guidelines</a>.</li>
+      <li><strong>Post-incident review</strong> — Root cause is documented and preventive measures implemented.</li>
+    </ul>
+
+    <div class="alert">
+      To report a security issue, please email: <strong><a href="mailto:security@adarshini.co.in">security@adarshini.co.in</a></strong><br/>
+      We aim to acknowledge all security reports within 2 business days.
+    </div>
+
+    <h2>2. Vulnerability Management</h2>
+    <p>We take a proactive approach to identifying and remediating vulnerabilities:</p>
+    <ul>
+      <li><strong>Dependency scanning</strong> — npm dependencies are scanned using <code>npm audit</code> before every production deployment. Critical and high severity vulnerabilities are resolved before release.</li>
+      <li><strong>Atlassian EcoScanner</strong> — All app versions submitted to the Atlassian Marketplace are automatically scanned by Atlassian's EcoScanner for authorization bypasses, insecure API usage, and other Forge-specific vulnerabilities.</li>
+      <li><strong>Code review</strong> — All changes are reviewed before deployment to ensure correct use of <code>api.asUser()</code> (not <code>api.asApp()</code>) for all Jira API calls, ensuring proper user-level authorization.</li>
+      <li><strong>Bug fix SLA</strong> — We follow Atlassian's <a href="https://developer.atlassian.com/platform/marketplace/security-bugfix-policy/" target="_blank">Marketplace Security Bug Fix Policy</a>: P1 Critical within 5 days, P2 Severe within 30 days, P3/P4 within 90 days.</li>
+    </ul>
+
+    <h2>3. Access Control</h2>
+    <ul>
+      <li>All Jira API calls are made using <code>api.asUser()</code> — the app only accesses data the installing user has permission to view.</li>
+      <li>SprintAudit requests only the minimum Jira permissions required: read access to boards, sprints, issues, and project data. No write permissions are requested.</li>
+      <li>Source code is stored in a private repository with MFA-protected access.</li>
+      <li>Production deployments require authenticated Forge CLI access with MFA.</li>
+    </ul>
+
+    <h2>4. Data Protection</h2>
+    <ul>
+      <li>SprintAudit stores no End-User Data outside Atlassian infrastructure.</li>
+      <li>The only data stored is user configuration preferences (e.g. story points field selection, done statuses) in Atlassian Forge Storage — a key-value store scoped per app, per Atlassian site, encrypted at rest and in transit by Atlassian.</li>
+      <li>No personal data (names, emails, account IDs) is stored or processed by SprintAudit.</li>
+      <li>All data access uses HTTPS — enforced by Atlassian Forge's runtime environment.</li>
+    </ul>
+
+    <h2>5. Monitoring & Logging</h2>
+    <ul>
+      <li>SprintAudit operates as a serverless Forge app — Atlassian manages the underlying infrastructure monitoring and logging.</li>
+      <li>No sensitive data (credentials, tokens, personal information) is logged by the app.</li>
+      <li>Atlassian Forge provides built-in audit logging for app invocations accessible via the Forge developer console.</li>
+      <li>We monitor the Atlassian Marketplace Security (AMS) dashboard for any vulnerability reports flagged by EcoScanner.</li>
+    </ul>
+
+    <h2>6. Development Security Practices</h2>
+    <ul>
+      <li>OWASP Top 10 guidelines are reviewed and applied during development.</li>
+      <li>MFA is enforced on all development accounts including GitHub and Atlassian developer console.</li>
+      <li>Dependencies are kept up to date and reviewed for known CVEs before each release.</li>
+      <li>Security testing is performed before each production deployment.</li>
+    </ul>
+
+    <h2>7. Compliance</h2>
+    <table>
+      <tr><th>Standard</th><th>Status</th></tr>
+      <tr><td>Atlassian Marketplace Security Requirements</td><td>✅ Compliant</td></tr>
+      <tr><td>Atlassian EcoScanner</td><td>✅ All vulnerabilities patched</td></tr>
+      <tr><td>GDPR</td><td>✅ No personal data processed or stored</td></tr>
+      <tr><td>CCPA</td><td>✅ Not applicable — no personal data collected</td></tr>
+      <tr><td>SOC 2 / ISO 27001</td><td>Not applicable — inherited from Atlassian Forge infrastructure</td></tr>
+    </table>
+
+    <h2>8. Security Contact</h2>
+    <p>For security concerns, vulnerability reports, or incident notifications:</p>
+    <ul>
+      <li><strong>Email:</strong> <a href="mailto:security@adarshini.co.in">security@adarshini.co.in</a></li>
+      <li><strong>Response time:</strong> Within 2 business days</li>
+      <li><strong>Escalation:</strong> Critical issues escalated to Atlassian per their <a href="https://developer.atlassian.com/platform/marketplace/app-security-incident-management-guidelines/" target="_blank">Security Incident Management Guidelines</a></li>
+    </ul>
+
+    <footer>
+      <p>SprintAudit &copy; 2026 &nbsp;·&nbsp; Built on Atlassian Forge &nbsp;·&nbsp;
+      <a href="index.html">Home</a> &nbsp;·&nbsp;
+      <a href="help.html">Help</a> &nbsp;·&nbsp;
+      <a href="privacy.html">Privacy</a>
+      </p>
+    </footer>
+  </main>
+</body>
+</html>
