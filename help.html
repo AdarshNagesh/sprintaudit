@@ -179,15 +179,47 @@
       <tr><td>Wrong issue type tracked</td><td>Update Issue Type to Track in Workflow Settings to match your Jira issue type name exactly</td></tr>
     </table>
 
+    <h3>Common Error Messages</h3>
+
+    <div class="tip warn">
+      <p><strong>⚠ "Please click Fetch Sprints to select a sprint from the list"</strong><br/>
+      Do not type the sprint name manually in the Sprint ID field. Click the <strong>Fetch Sprints</strong> button to browse and select a sprint from the dropdown list. The Sprint ID field expects a numeric ID, not a sprint name like "CS Sprint 6".</p>
+    </div>
+
+    <div class="tip warn">
+      <p><strong>⚠ "Field Name Mismatches Detected"</strong><br/>
+      One or more field names in your Workflow Settings don't exist on your Jira instance. SprintAudit will suggest the closest matching field names. To find the exact field name, go to <strong>Jira Project Settings → Fields</strong> and copy the name exactly as shown. Field names are case-sensitive.</p>
+    </div>
+
+    <div class="tip warn">
+      <p><strong>⚠ "Story Points field not found"</strong><br/>
+      Different Jira configurations use different names for story points. Common alternatives include <code>Story point estimate</code>, <code>Estimate</code>, or <code>SP</code>. Update the <strong>Story Points Field Name</strong> in Workflow Settings to match your Jira instance exactly.</p>
+    </div>
+
+    <div class="tip warn">
+      <p><strong>⚠ "Acceptance Criteria field not found"</strong><br/>
+      This field is optional. If your Jira project doesn't use an Acceptance Criteria field, clear the <strong>Acceptance Criteria Field Name</strong> in Workflow Settings and leave it blank.</p>
+    </div>
+
+    <div class="tip warn">
+      <p><strong>⚠ "Team/Pod field not found"</strong><br/>
+      The Team/Pod field is optional. If your Jira instance doesn't have this custom field, leave the <strong>Team/Pod Field Name</strong> blank in Workflow Settings.</p>
+    </div>
+
+    <div class="tip warn">
+      <p><strong>⚠ "The board does not support sprints"</strong><br/>
+      This error appears when the selected board is a Kanban board or a next-gen project board that doesn't have sprint functionality enabled. SprintAudit requires a Scrum board with sprints. Check that your project uses a Scrum board under <strong>Project Settings → Board</strong>.</p>
+    </div>
+
     <h2 id="support">Support</h2>
-    <p>Email: <a href="mailto:adarshadi90@gmail.com">adarshadi90@gmail.com</a></p>
+    <p>Email: <a href="mailto:support@adarshini.co.in">support@adarshini.co.in</a></p>
     <p>Response time: within 24 hours on business days (IST).</p>
     <p>When contacting support, please include your Jira site URL and the error message from the progress log.</p>
 
     <footer>
       &copy; 2026 SprintAudit &nbsp;·&nbsp;
       <a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp;
-      <a href="mailto:adarshadi90@gmail.com">Contact</a>
+      <a href="mailto:support@adarshini.co.in">Contact</a>
     </footer>
   </main>
 </div>
